@@ -1,0 +1,12 @@
+# simulation outputs
+sim
+gls
+*.vcd
+
+# LibreLane run folders (very large)
+pnr/runs/
+
+.DS_Store
+
+# LibreLane console logs
+pnr/*.log
