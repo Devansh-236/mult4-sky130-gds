@@ -51,3 +51,13 @@ iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -o gls \
 vvp gls
 # -> PASS: 256 vectors checked, 0 errors
 ```
+
+### Part C: Static timing analysis
+
+```sh
+T=10 sta sta/sta.tcl
+# -> worst slack max 7.02   =>  Tmin = 10 - 7.02 = 2.98 ns
+
+T=2.98 sta sta/sta.tcl
+# -> worst slack max 0.00   (sta/mult_array_timing.rpt is from this run)
+```
