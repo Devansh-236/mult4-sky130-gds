@@ -61,3 +61,36 @@ T=10 sta sta/sta.tcl
 T=2.98 sta sta/sta.tcl
 # -> worst slack max 0.00   (sta/mult_array_timing.rpt is from this run)
 ```
+
+### Part D: Physical design
+
+```sh
+# the container defaults to the IHP PDK; switch PDK and cell library to SKY130 first
+sak-pdk sky130A sky130_fd_sc_hd
+
+cd pnr
+librelane config.json
+```
+
+Each run after the first was started with `librelane --run-tag runN_cpX config.json`
+so the run folders are easy to tell apart. Setup slack is `timing__setup__ws` (worst
+over all corners); the typical-corner value is shown for comparison with Part C.
+
+| Run | CLOCK_PERIOD (ns) | Setup slack, all corners (ns) | Setup slack, tt (ns) | DRC | LVS | Result |
+|-----|-------------------|-------------------------------|----------------------|-----|-----|--------|
+| 1 | 4.0 | -1.953 (max_ss_100C_1v60) | 0.883 | 0 | 0 | Failed: setup violations in ss corners |
+| 2 | 4.5 | -1.453 | 1.383 | 0 | 0 | Failed: setup violations in ss corners |
+| 3 | 5.0 | -0.953 | 1.883 | 0 | 0 | Failed: setup violations in ss corners |
+| 4 | 5.5 | -0.456 | 2.382 | 0 | 0 | Failed: setup violations in ss corners |
+| 5 | 6.0 | -0.128 | 2.818 | 0 | 0 | Failed: setup violations in ss corners |
+| 6 | 6.5 | -0.157 | 3.089 | 0 | 0 | Failed: setup violations in ss corners |
+| 7 | 7.0 | 0.089 | 3.528 | 0 | 0 | **Passed** (final run) |
+
+Run 1 used 1.2 × Tmin = 3.576 ns, rounded up to 4.0 ns. `pnr/config.json` is left at the
+passing value (7.0 ns). Final outputs were copied from the passing run:
+
+```sh
+cp runs/run7_cp7.0/final/metrics.json metrics.json
+cp runs/run7_cp7.0/final/gds/mult_array.gds mult_array.gds
+klayout mult_array.gds
+```
