@@ -1,6 +1,6 @@
 # 4-bit Array Multiplier: RTL to GDSII (SKY130)
 
-## Team: Team_GET_A1
+## Team: Team GET
 
 | Name | Roll number |
 |------|-------------|
